@@ -42,14 +42,16 @@ nav a:hover::after{right:0}
 .hero h1{font:400 clamp(36px,5.4vw,52px)/1.1 var(--slab);margin:0;letter-spacing:-.01em}
 .hero .at{color:var(--accent);font-size:22px;margin:18px 0 0;letter-spacing:.02em}
 .avatar{display:block;width:min(340px,78vw);height:auto;margin:27px auto 0}
-.avatar-container{position:relative;display:inline-block}
+.avatar-container{position:relative;display:block;width:fit-content;margin:0 auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.avatar-container:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:8px}
 .tooltip{position:absolute;top:-50px;left:50%;transform:translateX(-50%);background:#fff;padding:12px 16px;border-radius:12px;font-size:14px;font-weight:500;white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;box-shadow:0 2px 8px rgba(0,0,0,.12);z-index:10;border:1px solid #d0d0d0}
 .tooltip::before{content:"";position:absolute;width:8px;height:8px;background:#fff;border:1px solid #d0d0d0;border-radius:50%;bottom:-18px;left:20%;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .tooltip::after{content:"";position:absolute;width:5px;height:5px;background:#fff;border:1px solid #d0d0d0;border-radius:50%;bottom:-26px;left:14%;box-shadow:0 2px 6px rgba(0,0,0,.06)}
 .avatar-container:hover .tooltip{opacity:1;visibility:visible}
 @media(min-width:900px){
  .hero{min-height:calc(88vh - 73px);min-height:calc(88svh - 73px);display:flex;flex-direction:column;align-items:center;padding-top:clamp(42px,7.7vh,97px)}
- .avatar{width:auto;height:min(52.8vh,528px);margin-top:auto;padding-top:35px;box-sizing:content-box}
+ .avatar-container{margin-top:auto}
+ .avatar{width:auto;height:min(52.8vh,528px);margin-top:0;padding-top:35px;box-sizing:content-box}
 }
 
 /* about (dark) */
@@ -129,7 +131,7 @@ nav a:hover::after{right:0}
   <main id="top">
     <section class="hero inner">
       <h1>Product Designer</h1>
-      <div class="avatar-container">
+      <div class="avatar-container" role="button" tabindex="0" aria-label="Pet my puppy">
         <img class="avatar" src="suman-puppy-v2.gif" width="560" height="592" alt="Illustration of Suman holding her puppy">
         <div class="tooltip">pet my puppy</div>
       </div>
@@ -226,6 +228,26 @@ nav a:hover::after{right:0}
       tooltip.style.transform='translateX(-50%)';
     });
   }
+})();
+// pet the puppy: play the 3-second happy animation, then go back
+(function(){
+  var box=document.querySelector('.avatar-container'),img=box&&box.querySelector('.avatar');
+  if(!img)return;
+  var normal=img.getAttribute('src'),happy='suman-puppy-happy.gif',blob=null,busy=false,timer;
+  // load the happy GIF once, so every pet plays from memory and starts at its first frame
+  if(window.fetch&&window.URL)fetch(happy).then(function(r){return r.ok?r.blob():null}).then(function(b){blob=b}).catch(function(){});
+  else new Image().src=happy;
+  function pet(){
+    if(busy)return;busy=true;
+    var url=blob?URL.createObjectURL(blob):happy+'?t='+Date.now();
+    img.src=url;
+    timer=setTimeout(function(){
+      img.src=normal;busy=false;
+      if(blob)URL.revokeObjectURL(url);
+    },3000);
+  }
+  box.addEventListener('click',pet);
+  box.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pet();}});
 })();
 // duplicate polaroids for a seamless loop
 (function(){var st=document.getElementById('strip');st.innerHTML+=st.innerHTML;})();

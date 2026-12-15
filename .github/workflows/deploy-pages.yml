@@ -32,7 +32,7 @@ jobs:
         run: |
           mkdir -p _site
           php -d display_errors=stderr -r '$_SERVER["HTTP_HOST"]="test.sumansahu.in"; include "index.php";' > _site/index.html
-          cp suman-puppy-v2.gif .nojekyll _site/
+          cp suman-puppy-v2.gif suman-puppy-happy.gif .nojekyll _site/
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
