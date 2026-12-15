@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f4">
+  <meta name="description" content="Suman Sahu — Portfolio">
+  <title>Suman Sahu — Portfolio</title>
+  <style>
+    :root{--bg:#f7f7f4;--ink:#171916;--muted:#70736d;--line:#dedfd8;--accent:#c9f06a;--serif:Georgia,'Times New Roman',serif;--sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 64px));margin:auto}
+    header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{font-size:16px;font-weight:700;letter-spacing:-.04em}.brand span{font-weight:400;color:var(--muted)}
+    nav{display:flex;gap:32px;font-size:13px;color:#555950}nav a:hover{color:#000}
+    .availability{display:flex;align-items:center;gap:9px;font-size:12px;color:#555950}.dot{width:7px;height:7px;background:#82aa39;border-radius:50%;box-shadow:0 0 0 4px #82aa3920}
+    .hero{padding:116px 0 112px;min-height:590px;display:flex;flex-direction:column;justify-content:center}
+    .eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin:0 0 28px}
+    h1{font-size:clamp(56px,8.3vw,112px);line-height:.98;letter-spacing:-.085em;font-weight:550;max-width:950px;margin:0}
+    h1 em{font-family:var(--serif);font-weight:400;letter-spacing:-.075em}
+    .hero-bottom{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-top:54px}
+    .intro{max-width:430px;font-size:17px;line-height:1.65;color:#62665e;margin:0}
+    .pill{display:inline-flex;align-items:center;gap:12px;padding:15px 19px;border:1px solid var(--ink);border-radius:100px;font-size:13px;transition:.2s}
+    .pill:hover{background:var(--ink);color:white}.arrow{font-size:17px}
+    .work{padding:70px 0 110px;border-top:1px solid var(--line)}
+    .section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:34px}
+    .section-head h2{font-size:13px;text-transform:uppercase;letter-spacing:.12em;font-weight:600;margin:0}
+    .section-head p{font-size:12px;color:var(--muted);margin:0}
+    .projects{display:grid;grid-template-columns:1fr 1fr;gap:44px 24px}
+    .project{display:block}.project-art{height:330px;border-radius:5px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
+    .art-one{background:#e7e5df}.art-two{background:#d9e0d4}.art-three{background:#e8ded3}.art-four{background:#dedee8}
+    .mock{width:67%;height:76%;background:#fafaf7;border:1px solid #00000012;border-radius:7px;box-shadow:0 18px 55px #00000012;padding:18px;transform:rotate(-4deg);display:flex;flex-direction:column;gap:12px}
+    .mock-bar{height:7px;width:35%;background:#d9d9d2;border-radius:8px}.mock-title{font:26px/1.05 var(--serif);letter-spacing:-1px;margin-top:13px;max-width:210px}.mock-block{background:#e7e8e1;border-radius:3px;flex:1}
+    .mock-two{transform:rotate(4deg);width:64%;background:#f7f8f3}.mock-two .mock-title{font:600 22px/1.1 var(--sans);letter-spacing:-1.2px}.mock-three{transform:rotate(-3deg);background:#252923;color:white}.mock-three .mock-block{background:#454b40}.mock-four{transform:rotate(3deg);background:#f6f4fa}.mock-four .mock-block{background:#dcd9e9}
+    .project-meta{display:flex;justify-content:space-between;gap:20px;padding-top:16px}.project-name{font-size:16px;font-weight:550;letter-spacing:-.03em}.project-type{font-size:12px;color:var(--muted);margin-top:6px}.project-year{font-size:12px;color:var(--muted)}
+    .about{background:#e9ebe4;padding:100px 0}.about-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:80px}.about-label{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:#777b72}.about h2{font-size:clamp(34px,4vw,54px);line-height:1.08;letter-spacing:-.065em;font-weight:500;margin:0;max-width:700px}.about h2 em{font-family:var(--serif);font-weight:400}.about-copy{font-size:15px;line-height:1.8;color:#62665e;max-width:580px;margin:28px 0 0}
+    .skills{padding:82px 0;border-bottom:1px solid var(--line)}.skills h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 28px}.tags{display:flex;flex-wrap:wrap;gap:10px}.tag{border:1px solid var(--line);border-radius:100px;padding:12px 17px;font-size:13px;color:#555950}
+    .contact{padding:105px 0 90px}.contact h2{font-size:clamp(48px,7vw,88px);letter-spacing:-.08em;line-height:1;margin:0 0 32px;font-weight:500}.contact h2 em{font-family:var(--serif);font-weight:400}.contact-row{display:flex;align-items:center;justify-content:space-between;gap:24px}
+    footer{border-top:1px solid var(--line);padding:22px 0;display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.socials{display:flex;gap:22px}
+    @media(max-width:700px){.wrap{width:min(100% - 40px,560px)}header{height:70px}nav{gap:16px;font-size:12px}.availability{display:none}.hero{padding:90px 0 80px;min-height:0}h1{font-size:clamp(54px,14vw,82px)}.hero-bottom{align-items:start;flex-direction:column;margin-top:35px}.intro{font-size:15px}.work{padding:58px 0 75px}.projects{grid-template-columns:1fr;gap:32px}.project-art{height:270px}.about{padding:72px 0}.about-grid{grid-template-columns:1fr;gap:30px}.about h2{font-size:40px}.skills{padding:65px 0}.contact{padding:75px 0 65px}.contact-row{align-items:start;flex-direction:column}footer{gap:14px;flex-wrap:wrap}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#">SUMAN <span>SAHU.</span></a>
+      <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+      <div class="availability"><span class="dot"></span> Open to opportunities</div>
+    </header>
+    <main>
+      <section class="hero">
+        <p class="eyebrow">Independent designer · Portfolio 2026</p>
+        <h1>Making digital<br>feel a little more <em>human.</em></h1>
+        <div class="hero-bottom">
+          <p class="intro">Hello, I’m Suman — a designer interested in turning complex ideas into clear, thoughtful digital experiences.</p>
+          <a class="pill" href="#work">Explore selected work <span class="arrow">↘</span></a>
+        </div>
+      </section>
+      <section class="work" id="work">
+        <div class="section-head"><h2>Selected work</h2><p>A few things I’ve been shaping · 01—04</p></div>
+        <div class="projects">
+          <a class="project" href="#contact"><div class="project-art art-one"><div class="mock"><div class="mock-bar"></div><div class="mock-title">A clearer way to learn.</div><div class="mock-block"></div></div></div><div class="project-meta"><div><div class="project-name">Project One</div><div class="project-type">Product design · Case study</div></div><span class="project-year">2026</span></div></a>
+          <a class="project" href="#contact"><div class="project-art art-two"><div class="mock mock-two"><div class="mock-bar"></div><div class="mock-title">Ideas into experiences.</div><div class="mock-block"></div></div></div><div class="project-meta"><div><div class="project-name">Project Two</div><div class="project-type">Web experience · Case study</div></div><span class="project-year">2026</span></div></a>
+          <a class="project" href="#contact"><div class="project-art art-three"><div class="mock mock-three"><div class="mock-bar"></div><div class="mock-title">Designed for what’s next.</div><div class="mock-block"></div></div></div><div class="project-meta"><div><div class="project-name">Project Three</div><div class="project-type">Digital product · Case study</div></div><span class="project-year">2025</span></div></a>
+          <a class="project" href="#contact"><div class="project-art art-four"><div class="mock mock-four"><div class="mock-bar"></div><div class="mock-title">Simple by intention.</div><div class="mock-block"></div></div></div><div class="project-meta"><div><div class="project-name">Project Four</div><div class="project-type">Brand & digital · Case study</div></div><span class="project-year">2025</span></div></a>
+        </div>
+      </section>
+      <section class="about" id="about">
+        <div class="about-grid">
+          <div class="about-label">A little about me</div>
+          <div><h2>Curious by nature.<br><em>Thoughtful</em> by design.</h2><p class="about-copy">I enjoy exploring the space between people, technology and visual storytelling. My approach is grounded in curiosity, clarity and the belief that the best experiences make complicated things feel simple. More about my journey coming soon.</p></div>
+        </div>
+      </section>
+      <section class="skills">
+        <h2>What I bring to the table</h2>
+        <div class="tags"><span class="tag">Product thinking</span><span class="tag">UX research</span><span class="tag">Interaction design</span><span class="tag">UI design</span><span class="tag">Prototyping</span><span class="tag">Design systems</span><span class="tag">Visual storytelling</span><span class="tag">Creative direction</span></div>
+      </section>
+      <section class="contact" id="contact">
+        <p class="eyebrow">Have a good one in mind?</p>
+        <h2>Let’s make<br>something <em>meaningful.</em></h2>
+        <div class="contact-row"><p class="intro">Have a project, an opportunity, or just want to say hello?</p><a class="pill" href="mailto:hello@sumansahu.in">Get in touch <span class="arrow">↗</span></a></div>
+      </section>
+    </main>
+    <footer><span>© 2026 Suman Sahu</span><span>Designed with clarity & care.</span><div class="socials"><a href="#contact">LinkedIn</a><a href="#contact">Behance</a></div></footer>
+  </div>
+</body>
+</html>

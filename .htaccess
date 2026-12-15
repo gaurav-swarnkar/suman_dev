@@ -1,0 +1,13 @@
+# Keep this test site out of search engines
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, nofollow, noarchive"
+</IfModule>
+
+# Redirect index.html to index.php for configuration to work
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  
+  # Redirect index.html to index.php
+  RewriteRule ^index\.html$ index.php [L]
+</IfModule>
